@@ -1,7 +1,5 @@
 # GIS-Based Inspection and Maintenance Planning for Roadside Drain Grates in Ankara
 
-Repository name: `ankara-drain-grates`
-
 ## Problem Definition and Project Aim
 
 During heavy rainfall, water can accumulate on roads in Ankara and disrupt traffic. Residents' reports help identify where this happens. Road characteristics and stormwater grate inlet locations can help maintenance teams decide which sections to inspect first.
