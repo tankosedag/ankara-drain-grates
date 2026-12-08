@@ -12,9 +12,9 @@ The project supports **SDG 11 - Sustainable Cities and Communities**, specifical
 
 ## Legal and Ethical Considerations
 
-The project will record only the information needed for the analysis, such as the date, type of incident and affected road section. Names, phone numbers and exact residential addresses will be excluded from the project database. The terms for using and sharing municipal reports, road data and any available inlet inventory will be checked before publishing data in this repository.
+The project will record only the information needed for the analysis, such as the incident date, incident type and address of the affected road. The names, phone numbers and personal location data of the people who submitted reports will be excluded from the project database.
 
-Some incidents may go unreported, so report frequency will be considered alongside road type, slope and available inlet information. A report of water accumulation can justify a site inspection. Any finding of a blockage or inadequate inlets will be based on field evidence. Simulated inlet locations and maintenance records used to test the system will be clearly labelled.
+Some incidents go unreported, so the number of reports is considered alongside road type, slope and available information on stormwater inlets. A report of water accumulation is grounds for a site inspection. A blockage or inadequate inlet capacity is recorded as a finding only when supported by field evidence. Simulated inlet locations and maintenance records are labelled as synthetic in the database and in any maps that display them.
 
 ## Data Sources
 
