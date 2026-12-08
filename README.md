@@ -4,7 +4,7 @@
 
 During heavy rainfall, water can accumulate on roads in Ankara and disrupt traffic. Residents' reports help identify where this happens. Road characteristics and stormwater grate inlet locations can help maintenance teams decide which sections to inspect first.
 
-The aim of this project is to use GIS to identify road sections in Ankara where water accumulates during heavy rainfall and where stormwater grate inlets should be inspected first. Reports of water accumulation and flooding submitted by residents will be analysed alongside road types, road slopes and the locations of existing stormwater grate inlets. The results will be mapped to show which road sections should be prioritised for inlet cleaning and maintenance and where field inspections are needed to assess whether the existing inlets are adequate.
+The aim of this project is to use GIS to identify road sections in Ankara where water accumulates during heavy rainfall and where stormwater grate inlets should be inspected first. Residents’ reports of water accumulation and flooding will be analysed alongside road types, road slopes and the locations of existing inlets. The results will be mapped to show where cleaning and maintenance should be prioritised and where field inspections are needed to assess whether the existing inlets are adequate. The analysis and field inspections will also help identify where new inlets may be needed and which existing inlets should be considered for removal or relocation.
 
 ## Link to the Sustainable Development Goals
 
