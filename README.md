@@ -28,5 +28,6 @@ Some incidents may go unreported, so report frequency will be considered alongsi
 
 ## References
 
-[Spotting strategic storm drain inlets in flat urban catchments](https://www.sciencedirect.com/science/article/pii/S0022169421005515) 
-Wang et al. (2021) propose a method for identifying which storm drain inlets should be prioritised for maintenance in flat urban catchments. The method models how rainwater flows across streets and enters the underground drainage network.
+| Article | Authors | Summary |
+| --- | --- | --- |
+| [Spotting strategic storm drain inlets in flat urban catchments](https://www.sciencedirect.com/science/article/pii/S0022169421005515) | Wang et al. (2021) | The study proposes a method for identifying which storm drain inlets should be prioritised for maintenance in flat urban catchments. The method models how rainwater flows across streets and enters the underground drainage network. |
