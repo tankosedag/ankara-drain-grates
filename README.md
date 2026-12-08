@@ -25,3 +25,7 @@ Some incidents may go unreported, so report frequency will be considered alongsi
 | Stormwater grate inlet inventory and field observations | Verify inlet locations and conditions where records or observations are available. Label any simulated locations or maintenance records used for testing. |
 | [Copernicus DEM](https://documentation.v1.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM.html) | Estimate general slopes along road sections. |
 | [OpenStreetMap](https://www.openstreetmap.org/copyright) | Obtain road geometry and road classification for the pilot area. |
+
+## References
+
+| [Spotting strategic storm drain inlets in flat urban catchments]([https://documentation.v1.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM.html](https://www.sciencedirect.com/science/article/pii/S0022169421005515)) | Wang et al. (2021) propose a method for identifying which storm drain inlets should be prioritised for maintenance in flat urban catchments. The method models how rainwater flows across streets and enters the underground drainage network. |
