@@ -26,6 +26,51 @@ Some incidents go unreported, so the number of reports is considered alongside r
 | [Copernicus DEM](https://documentation.v1.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM.html) | Estimate general slopes along road sections. |
 | [OpenStreetMap](https://www.openstreetmap.org/copyright) | Obtain road geometry and road classification for the pilot area. |
 
+## Mini-world
+
+![Study areas in Ankara: Eryaman, Bahçelievler and Keçiören](miniworld_studyarea.png)
+
+## Actors
+
+| Actor | Role |
+| --- | --- |
+| Report Screening Staff | Check whether the information in a Citizen Report is valid. |
+| Municipal Reviewer | Reviews the Citizen Report and forwards it to the relevant Responsible Unit or agency. Checks repeat reports from the same area to determine maintenance priorities or decide whether road modifications are needed. |
+| Maintenance Planner | Prioritizes Road Segments for maintenance and sets the work schedule using weather information. |
+| Drain Maintenance Team | Maintains and cleans Storm Drain Grates and records the Intervention outcome. |
+| Infrastructure Officer | Handles infrastructure problems related to Storm Drain Grates. |
+| Roadwork Teams | Carry out any necessary road and pavement modifications. |
+| Grate Installation Teams | Install new Storm Drain Grates where needed. |
+| Emergency Response Services | Police, Ambulance Service and Fire and Rescue Service receive reports according to the Incident Type and respond as needed. |
+
+## Stakeholders
+
+| Stakeholder | Role |
+| --- | --- |
+| Citizens | Submits a Citizen Report when a Storm Drain Grate overflows or becomes dirty, when runoff bypasses the grate or when the grate causes an accident. The report includes the Incident Type, Incident Date & Time and the address of the affected Road Segment. |
+| Municipality | Takes part in reviewing reports, carrying out roadworks and installing new Storm Drain Grates. |
+| Highways Authority | Takes part when road or pavement modifications are needed. |
+| Meteorological Service | Provides the weather information used by the Maintenance Planner to set the work schedule. |
+| Grate Manufacturer | Takes part in specifying the required dimensions when a new Storm Drain Grate is needed. |
+
+## Diagrams
+
+### ER Diagram
+
+![ER Diagram](diagrams/er-diagram.png)
+
+### Use Case Diagram
+
+![Use Case Diagram](diagrams/use-case-diagram.png)
+
+### State Machine Diagram
+
+![State Machine Diagram](diagrams/state-machine-diagram.png)
+
+### Sequence Diagram
+
+![Sequence Diagram](diagrams/sequence-diagram.png)
+
 ## References
 
 | Article | Authors | Summary |
