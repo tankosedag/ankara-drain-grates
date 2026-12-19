@@ -53,6 +53,36 @@ Some incidents go unreported, so the number of reports is considered alongside r
 | Meteorological Service | Provides the weather information used by the Maintenance Planner to set the work schedule. |
 | Grate Manufacturer | Takes part in specifying the required dimensions when a new Storm Drain Grate is needed. |
 
+## Requirements I – Basic Requirements
+
+The causes of water accumulation on roads after rainfall in Ankara may vary from one area to another. In some areas, blocked drain grates prevent water from draining, while in others, the number or location of existing drain grates may be inadequate. To identify these problems, roads, drain grates and citizen reports within the study area should be examined within the same system.
+
+The following requirements have been identified for the system.
+
+- The location, type and slope of each road should be recorded in the system.
+- Each drain grate should have a unique identification number, location and current condition.
+- Water accumulation reports should be recorded with the date of the incident, incident type and related road section.
+- The maintenance and repair history of each drain grate should be stored.
+- Maintenance teams and their areas of responsibility should be defined.
+- Municipal authorities and field teams should be able to access the relevant data through a map.
+- Personal information of citizens submitting reports should not be stored in the system.
+
+## Requirements II – Detailed Requirements
+
+When water accumulation is reported on a road section, the condition and most recent maintenance dates of the nearby drain grates should be available for inspection. Previous reports from the same area should be reviewed to determine which locations require priority attention from field teams.
+
+The following relationships and operational rules have been defined for the system.
+
+- A road section may contain multiple drain grates. Each drain grate should be associated with one road section.
+- Multiple reports may be submitted for the same road section on different dates.
+- A drain grate may have multiple maintenance and repair records.
+- Each maintenance record should include the responsible team, the date of the operation and the type of work performed.
+- A maintenance team may carry out multiple maintenance operations on different road sections.
+- Maintenance priorities should be determined according to the frequency of reports, road type, road slope and current condition of the drain grates.
+- Following a field inspection, the condition of the drain grate should be updated and the required action should be recorded.
+
+After maintenance is completed, new reports from the same road section should be compared with previous records. If water accumulation continues despite cleaning, field teams should examine the location and capacity of the existing drain grates. Based on the inspection results, the installation of additional drain grates or the relocation of existing ones should be considered.
+
 ## Diagrams
 
 ### ER Diagram
