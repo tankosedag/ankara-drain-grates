@@ -53,7 +53,7 @@ Some incidents go unreported, so the number of reports is considered alongside r
 | Meteorological Service | Provides the weather information used by the Maintenance Planner to set the work schedule. |
 | Grate Manufacturer | Takes part in specifying the required dimensions when a new Storm Drain Grate is needed. |
 
-## Requirements I – Basic Requirements
+## Requirements I - Basic Requirements
 
 The causes of water accumulation on roads after rainfall in Ankara may vary from one area to another. In some areas, blocked drain grates prevent water from draining, while in others, the number or location of existing drain grates may be inadequate. To identify these problems, roads, drain grates and citizen reports within the study area should be examined within the same system.
 
@@ -67,7 +67,7 @@ The following requirements have been identified for the system.
 - Municipal authorities and field teams should be able to access the relevant data through a map.
 - Personal information of citizens submitting reports should not be stored in the system.
 
-## Requirements II – Detailed Requirements
+## Requirements II - Detailed Requirements
 
 When water accumulation is reported on a road section, the condition and most recent maintenance dates of the nearby drain grates should be available for inspection. Previous reports from the same area should be reviewed to determine which locations require priority attention from field teams.
 
