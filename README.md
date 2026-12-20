@@ -123,7 +123,7 @@ I prepared the drain grate inventory manually in QGIS. Each grate was represente
 
 ![Simulated incident report locations over the road network in Eryaman, Bahçelievler and Keçiören](maps/reports_map.webp)
 
-There are 69 simulated reports in Eryaman, 67 in Bahçelievler and 64 in Keçiören. Several reports can refer to the same road segment.
+There are 69 simulated reports in Eryaman, 67 in Bahçelievler and 64 in Keçiören. Several reports can refer to the same road segment. I prepared a dataset of 200 simulated incident reports for the three study areas. Each report was represented as a point in QGIS and linked to the affected road segment using road_segment_id.
 
 ## SQL Queries and Results
 
@@ -148,7 +148,7 @@ The priority score combines the number of reports, the number of blocked drain g
 | Low | Below 7 | 111 | Blue |
 | **Total** | | **156** | |
 
-The SQL results were joined to the road geometry in QGIS using `road_segment_id`. The map shows the 156 scored road segments in colour and the wider road network in black. Road network and basemap data © OpenStreetMap contributors. [OpenStreetMap attribution](https://www.openstreetmap.org/copyright)
+The SQL results were joined to the road geometry in QGIS using `road_segment_id`. The map shows the 156 scored road segments in colour and the wider road network in black.
 
 ## Project Files
 
