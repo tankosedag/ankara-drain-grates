@@ -14,21 +14,21 @@ The project supports **SDG 11 - Sustainable Cities and Communities**, specifical
 
 The project will record only the information needed for the analysis, such as the incident date, incident type and address of the affected road. The names, phone numbers and personal location data of the people who submitted reports will be excluded from the project database.
 
-Some incidents go unreported, so the number of reports is considered alongside road type, slope and available information on stormwater inlets. A report of water accumulation is grounds for a site inspection. A blockage or inadequate inlet capacity is recorded as a finding only when supported by field evidence. Simulated inlet locations and maintenance records are labelled as synthetic in the database and in any maps that display them.
+Some incidents go unreported, so the number of reports is considered alongside road type, slope and available information on stormwater inlets. A report of water accumulation is grounds for a site inspection. A blockage or inadequate inlet capacity is recorded as a finding only when supported by field evidence. The prototype uses synthetic drain grate locations and conditions, incident reports and inspection and intervention records. The mapped priorities reflect this simulated dataset.
 
 ## Data Sources
 
-| Source | Planned use |
+| Source | Use in the project |
 | --- | --- |
-| [Ankara Metropolitan Municipality - Flood Report, 3 June 2023](https://s.ankara.bel.tr/files/2023/06/04/255d767a3abbac9e9f315a4a1d24942f.pdf) | Identify historical reports of water accumulation and flooding and link them to road sections where the location can be determined. |
-| [ASKİ - Stormwater Inlet and Flood Trap Maintenance](https://www.aski.gov.tr/tr/HABER/Baskent-Ankarada-Kapsaml%C4%B1-Izgara-Ve-Sel-Kapan%C4%B1-Temizligi/658) | Provide local context on inspection and cleaning work in Ankara. |
-| Stormwater grate inlet inventory and field observations | Verify inlet locations and conditions where records or observations are available. Label any simulated locations or maintenance records used for testing. |
-| [Copernicus DEM](https://documentation.v1.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM.html) | Estimate general slopes along road sections. |
-| [OpenStreetMap](https://www.openstreetmap.org/copyright) | Obtain road geometry and road classification for the pilot area. |
+| [Ankara Metropolitan Municipality - Flood Report, 3 June 2023](https://s.ankara.bel.tr/files/2023/06/04/255d767a3abbac9e9f315a4a1d24942f.pdf) | Provides local context on road flooding in Ankara. |
+| [ASKİ - Stormwater Inlet and Flood Trap Maintenance](https://www.aski.gov.tr/tr/HABER/Baskent-Ankarada-Kapsaml%C4%B1-Izgara-Ve-Sel-Kapan%C4%B1-Temizligi/658) | Describes local stormwater inlet inspection and cleaning work. |
+| Simulated project data | Supplies drain grate locations and conditions, incident reports and inspection and intervention records for the prototype. |
+| [Copernicus DEM](https://documentation.v1.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM.html) | Provides the elevations used to estimate road segment slopes. |
+| [OpenStreetMap](https://www.openstreetmap.org/copyright) | Provides road geometry and road classification for the three study areas. |
 
 ## Mini-world
 
-![Study areas in Ankara: Eryaman, Bahçelievler and Keçiören](miniworld_studyarea.png)
+![Study areas in Ankara: Eryaman, Bahçelievler and Keçiören](maps/miniworld_studyarea.webp)
 
 ## Actors
 
@@ -100,6 +100,60 @@ After maintenance is completed, new reports from the same road section should be
 ### Sequence Diagram
 
 ![Sequence Diagram](diagrams/sequence-diagram.png)
+
+## Database Implementation
+
+The prototype uses QGIS to prepare and map the data and PostgreSQL with PostGIS to store and query it. The OpenStreetMap road segments from the three study areas were combined into one layer. Slope estimates were added from the Copernicus DEM. Each drain grate and incident report was linked to a road segment through `road_segment_id`. A report also has a `grate_id` when a grate could be associated with the incident. The combined inspection and intervention table uses `report_id` to link each follow-up record to its report.
+
+| PostGIS table | Records | GeoPackage |
+| --- | ---: | --- |
+| `road_segment` | 9,598 | [Road segments with slope](qgis/yollar_with_slope.gpkg) |
+| `grates` | 428 | [Drain grates matched to road segments](qgis/grates_matched_roads.gpkg) |
+| `reports` | 200 | [Simulated incident reports](qgis/reports.gpkg) |
+| `reports_investigation` | 200 | [Combined site inspection and intervention records](qgis/reports_investigation.gpkg) |
+
+### Drain Grate Locations
+
+![Simulated drain grate locations in Eryaman, Bahçelievler and Keçiören](maps/grates_map.webp)
+
+The inventory contains 189 drain grates in Eryaman, 105 in Bahçelievler and 134 in Keçiören. The points show the simulated locations used in the analysis.
+
+### Incident Report Locations
+
+![Simulated incident report locations over the road network in Eryaman, Bahçelievler and Keçiören](maps/reports_map.webp)
+
+There are 69 simulated reports in Eryaman, 67 in Bahçelievler and 64 in Keçiören. Several reports can refer to the same road segment.
+
+## SQL Queries and Results
+
+| Query | Result | Files |
+| --- | --- | --- |
+| Drain grate inventory by area | 428 drain grates across three study areas, including 48 classified as blocked. | [SQL](sql/grate_inventory.sql) · [CSV](sql/grate_inventory.csv) |
+| Repeat reports | 23 road segments had reports on at least two different dates. | [SQL](sql/repeat_reprts.sql) · [CSV](sql/repeat_reprts.csv) |
+| Repeat reports and blocked grates | 13 of those road segments had at least one grate classified as blocked. | [SQL](sql/repeat_reports_blockage.sql) · [CSV](sql/repeat_reports_blockage.csv) |
+| Maintenance priority | 156 road segments with at least one report were scored and grouped into three priority classes. | [SQL](sql/maintenance_priority.sql) · [CSV](sql/maintenance_priority.csv) |
+| Pending interventions | Five reports had the follow-up status `Pending Intervention`. | [SQL](sql/pending_intervention.sql) · [CSV](sql/pending_intervention.csv) |
+
+## Maintenance Priority Map
+
+![Road maintenance priority map of Ankara showing high priority in red, medium priority in green and low priority in blue](maps/maintenance_priority_map.webp)
+
+The priority score combines the number of reports, the number of blocked drain grates, the estimated slope and the road type. Each report adds 3 points up to a cap of five reports. Each blocked grate adds 2 points up to a cap of three grates. The slope rule adds up to 2 points, with higher scores for flatter sections. Segments shorter than 30 m or with a missing slope receive no slope points. Road type adds up to 2 points.
+
+| Priority | Score | Road segments | Map colour |
+| --- | ---: | ---: | --- |
+| High | 12 or higher | 16 | Red |
+| Medium | 7 to 11 | 29 | Green |
+| Low | Below 7 | 111 | Blue |
+| **Total** | | **156** | |
+
+The SQL results were joined to the road geometry in QGIS using `road_segment_id`. The map shows the 156 scored road segments in colour and the wider road network in black. Road network and basemap data © OpenStreetMap contributors. [OpenStreetMap attribution](https://www.openstreetmap.org/copyright)
+
+## Project Files
+
+- [QGIS project](yollar.qgz) contains the project layers and map layout. The GeoPackages linked above can also be opened directly in QGIS. If the project prompts for missing layers, point QGIS to the corresponding GeoPackages.
+- [Maintenance priority layer](maintenance__priority.gpkg) contains the scored road geometries and their priority classes.
+- [PostgreSQL backup](sql/ankara_drain_grates.backup) can be restored through pgAdmin before running the SQL queries. The queries use the `ankara_drain_grates` schema.
 
 ## References
 
