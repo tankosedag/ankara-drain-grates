@@ -117,6 +117,7 @@ The prototype uses QGIS to prepare and map the data and PostgreSQL with PostGIS 
 ![Simulated drain grate locations in Eryaman, Bahçelievler and Keçiören](maps/grates_map.webp)
 
 The inventory contains 189 drain grates in Eryaman, 105 in Bahçelievler and 134 in Keçiören. The points show the simulated locations used in the analysis.
+I prepared the drain grate inventory manually in QGIS. Each grate was represented as a point and linked to a road segment using `road_segment_id`. The grate locations, conditions and sizes were simulated for the project.
 
 ### Incident Report Locations
 
